@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+         http://www.springframework.org/schema/beans
+         http://www.springframework.org/schema/beans/spring-beans.xsd
+         http://www.springframework.org/schema/context
+         http://www.springframework.org/schema/context/spring-context.xsd
+         http://www.springframework.org/schema/aop
+         http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+    <!--  Question 1: Core Annotation Support -->
+    <context:annotation-config/>
+
+    <!--  Question  2: Bank and Account Beans -->
+    <bean id="bankBean" class="com.question2.Bank">
+        <constructor-arg value="870" />
+        <constructor-arg value="State Bank of India" />
+    </bean>
+
+    <bean id="accountBean" class="com.question2.Account">
+        <constructor-arg value="23456789" />
+        <constructor-arg value="Chinthamanu Sumanth" />
+        <constructor-arg value="60000.0" />
+        <constructor-arg ref="bankBean" />
+    </bean>
+
+    <!-- Question 3: Dorm Room + JDBC Setup -->
+    <bean id="room202" class="com.question3.DormRoom">
+        <constructor-arg value="200"/>
+        <constructor-arg value="Pitch Hall"/>
+    </bean>
+
+    <!--  Question 3: JDBC DataSource for MySQL -->
+    <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+        <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
+        <property name="url" value="jdbc:mysql://localhost:3306/training"/>
+        <property name="username" value="root"/>
+        <property name="password" value="root"/>
+    </bean>
+
+    <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+        <constructor-arg ref="dataSource"/>
+    </bean>
+
+    <bean id="freshman" class="com.question3.Freshman">
+        <constructor-arg value="Sumanth"/>
+    </bean>
+
+    <!--  Question 4: Property Injection with Component Scan -->
+    <context:component-scan base-package="com.question4"/>
+    <context:property-placeholder location="classpath:question4.properties"/>
+
+    <!--  Question 5: Annotation Configuration -->
+    <context:component-scan base-package="com.question5"/>
+
+    <!--  Question 7: Billing System Beans -->
+    <context:component-scan base-package="com.question7"/>
+
+    <bean id="productDaoImpl" class="com.question7.ProductDaoImpl">
+        <property name="jdbcTemplate" ref="jdbcTemplate"/>
+    </bean>
+
+    <bean id="productService" class="com.question7.ProductService">
+        <property name="dao" ref="productDaoImpl"/>
+    </bean>
+
+    <!--  Question 8: AOP Configuration -->
+    <aop:config>
+        <aop:aspect ref="loggingAspect">
+            <aop:pointcut id="shoppingOps" expression="execution(* com.question8.ShoppingService.*(..))"/>
+            <aop:before method="logBefore" pointcut-ref="shoppingOps"/>
+            <aop:after-returning method="logAfterReturning" pointcut-ref="shoppingOps"/>
+            <aop:after-throwing method="logAfterThrowing" pointcut-ref="shoppingOps"/>
+        </aop:aspect>
+    </aop:config>
+
+    <bean id="shoppingService" class="com.question8.ShoppingService"/>
+    <bean id="loggingAspect" class="com.question8.LoggingAspect"/>
+
+    <!--  Question 9: Purchase & Product (explicit constructor arguments) -->
+	<bean id="product" class="com.question9.Product">
+	    <constructor-arg value="901"/>
+	    <constructor-arg value="Mouse"/>
+	    <constructor-arg value="450.0"/>
+	</bean>
+	<bean id="purchase" class="com.question9.Purchase">
+	    <constructor-arg value="101"/> <!-- purchaseId as int -->
+	    <constructor-arg value="2025-08-02"/> <!-- purchaseDate as String -->
+	    <constructor-arg ref="product"/> <!-- product bean reference -->
+	</bean>
+</beans>
