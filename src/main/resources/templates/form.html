@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Enrollment Form</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<h2>Enrollment Form</h2>
+
+<form th:action="@{/submitForm}" th:object="${student}" method="post">
+
+    First Name: <input type="text" th:field="*{firstName}"/> <br/>
+    <span th:if="${#fields.hasErrors('firstName')}" class="error-message" th:errors="*{firstName}"></span><br/>
+    
+	
+    Last Name: <input type="text" th:field="*{lastName}"/> <br/>
+    <span th:if="${#fields.hasErrors('lastName')}" class="error-message" th:errors="*{lastName}"></span><br/>
+	
+	
+    Gender:
+    <input type="radio" th:field="*{gender}" value="Male"/>Male
+    <input type="radio" th:field="*{gender}" value="Female"/>Female
+    <span th:if="${#fields.hasErrors('gender')}" class="error-message" th:errors="*{gender}"></span><br/>
+	
+	
+    DOB: <input type="text" th:field="*{dob}"/> <br/>
+    <span th:if="${#fields.hasErrors('dob')}" class="error-message" th:errors="*{dob}"></span><br/>
+	
+	
+    Email: <input type="text" th:field="*{email}"/> <br/>
+    <span th:if="${#fields.hasErrors('email')}" class="error-message" th:errors="*{email}"></span><br/>
+	
+	
+    Section:
+    <div th:each="sec : ${sections}">
+        <input type="radio" th:field="*{section}" th:value="${sec}"/> <span th:text="${sec}"></span>
+    </div>
+    <span th:if="${#fields.hasErrors('section')}" class="error-message" th:errors="*{section}"></span><br/>
+	
+	
+    Country:
+    <select th:field="*{country}">
+        <option value="">-- Select Country --</option>
+        <option th:each="c : ${countries}" th:value="${c}" th:text="${c}"></option>
+    </select>
+    <span th:if="${#fields.hasErrors('country')}" class="error-message" th:errors="*{country}"></span><br/>
+
+    First Attempt? <input type="checkbox" th:field="*{firstAttempt}"/> <br/>
+
+    Subjects:
+    <select th:field="*{subjects}" multiple="multiple">
+        <option th:each="sub : ${subjects}" th:value="${sub}" th:text="${sub}"></option>
+    </select>
+    <span th:if="${#fields.hasErrors('subjects')}" class="error-message" th:errors="*{subjects}"></span><br/>
+	
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
