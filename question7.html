@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sports Team Player Details</title>
+</head>
+<body>
+  <h2>Sports Team Player Details</h2>
+  <pre id="output"></pre>
+
+  <script>
+    // 1. Player object with nested stats
+    const player1 = {
+      name: "Virat Kohli",
+      age: 36,
+      sport: "Cricket",
+      stats: {
+        matches: 500,
+        runs: 25000,
+        average: 57.2
+      }
+    };
+
+    // 2. Another player
+    const player2 = {
+      name: "Lionel Messi",
+      age: 38,
+      sport: "Football",
+      stats: {
+        matches: 800,
+        goals: 720,
+        assists: 300
+      }
+    };
+
+    // Put players into an array
+    const players = [player1, player2];
+
+    let output = "";
+
+    // 3. Array destructuring
+    const [p1, p2] = players;
+
+    // For player1 (using object destructuring)
+    const { name, sport, stats: { matches, runs, average } } = p1;
+    output += `Player ${name} plays ${sport}.\n`;
+    output += `Matches: ${matches} | Runs: ${runs} | Batting Average: ${average}\n`;
+
+    // For player2 (Footballer)
+    const { name: name2, sport: sport2, stats: { matches: m2, goals, assists } } = p2;
+    output += `Player ${name2} plays ${sport2}.\n`;
+    output += `Matches: ${m2} | Goals: ${goals} | Assists: ${assists}\n`;
+
+    // Display in browser
+    document.getElementById("output").textContent = output;
+  </script>
+</body>
+</html>

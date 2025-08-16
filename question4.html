@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Customers</title>
+</head>
+<body>
+    <h1>Bank Customers – Dynamic Array Creation & Manipulation</h1>
+    <button onclick="manageCustomers()">Run Program</button>
+
+    <script>
+        function manageCustomers() {
+            // 1. Ask number of customers
+            let num = parseInt(prompt("How many customers do you want to register?"));
+            let customers = [];
+
+            // 2. Store names dynamically
+            for (let i = 0; i < num; i++) {
+                let name = prompt(`Enter name of customer ${i + 1}:`);
+                customers.push(name);
+            }
+
+            // 3. Display original list
+            alert("Original Customers: " + customers.join(", "));
+
+            // 4. Display names using for...of
+            let namesList = "Customers using for...of:\n";
+            for (let cust of customers) {
+                namesList += cust + "\n";
+            }
+            alert(namesList);
+
+            // 5. Display IDs using for...in
+            let idsList = "Customer IDs using for...in:\n";
+            for (let id in customers) {
+                idsList += id + "\n";
+            }
+            alert(idsList);
+
+            // 6. Push new customer
+            customers.push("Shiva");
+            alert("After push('Shiva'): " + customers.join(", "));
+
+            
+            customers.pop();
+            alert("After pop(): " + customers.join(", "));
+
+            // 8. Insert at specific position (index 1 here)
+            customers.splice(1, 0, "Vikram");
+            alert("After insert 'Abhi' at position 1: " + customers.join(", "));
+
+            // 9. Delete at specific position (index 2 here)
+            customers.splice(2, 1);
+            alert("After delete at position 2: " + customers.join(", "));
+
+            // 10. Final list
+            alert("Final Customers: " + customers.join(", "));
+        }
+    </script>
+</body>
+</html>
+

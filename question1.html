@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+</head>
+<body>
+    <h1>Welcome to the Quiz Game!</h1>
+    <p>Check your JavaScript basics with a quick.</p>
+
+    <script>
+        alert("Welcome to the Quiz Game!");
+        let userName = prompt("What is your name?");
+        let ready = confirm(userName + ", are you ready for the quiz?");
+        if (ready) {  
+            let answer = prompt("What is the capital of France?\nA: Paris\nB: London\nC: Rome");
+            if (answer.toLowerCase() === "a" || answer.toLowerCase() === "paris") {
+                alert("✅ Correct! Well done, " + userName + "!");
+            } else {
+                alert("❌ Wrong! The correct answer is Paris.");
+            }
+        } else {
+            alert("No problem, " + userName + "! Come back when you’re ready.");
+        }
+    </script>
+</body>
+</html>

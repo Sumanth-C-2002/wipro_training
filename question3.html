@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equality & Inequality Checker</title>
+</head>
+<body>
+    <h1>Equality & Inequality Checker</h1>
+    <button onclick="checkEquality()">Check Equality</button>
+
+    <script>
+        function checkEquality() {
+     
+            let val1 = prompt("Enter first value:");
+            let val2 = prompt("Enter second value:");
+
+
+            let numVal1 = Number(val1);
+            let numVal2 = Number(val2);
+
+           
+            let type1 = typeof val1;
+            let type2 = typeof numVal2; 
+
+            
+            val2 = numVal2;
+
+            let eq = (val1 == val2);
+            let seq = (val1 === val2);
+            let neq = (val1 != val2);
+            let sneq = (val1 !== val2);
+
+         
+            let output = 
+                `First Value: ${val1} (${type1})\n` +
+                `Second Value: ${val2} (${type2})\n\n` +
+                `Using ==  : ${eq} → Equality ignores type\n` +
+                `Using === : ${seq} → Strict equality checks type too\n` +
+                `Using !=  : ${neq} → Values considered equal? ${!eq ? "Yes" : "No"}\n` +
+                `Using !== : ${sneq} → Strict inequality because types differ`;
+
+            alert(output);
+        }
+    </script>
+</body>
+</html>
+

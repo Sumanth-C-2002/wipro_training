@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Switchboard Control</title>
+</head>
+<body>
+  <h2>Switchboard Control Simulation</h2>
+  <pre id="output"></pre>
+
+  <script>
+    // 1. Declare building name using const
+    const buildingName = "Sunrise Apartments";
+
+    // 2. Declare let variable for device status (ON/OFF)
+    let status = "OFF";
+
+    // Devices controlled by switchboard
+    const devices = ["Light", "Fan", "AC"];
+
+    let result = "";
+
+    // 3. Use var for loop counter
+    for (var i = 0; i < devices.length; i++) {
+      // 4. Toggle device status each time
+      status = (status === "OFF") ? "ON" : "OFF";
+
+      result += `Checking Switch ${i + 1}: ${devices[i]} is ${status}\n`;
+    }
+
+    // 5. Print message after loop
+    result += `All switches checked for ${buildingName}.\n`;
+    result += `Outside loop: var counter is ${i}\n`;
+
+    // 6. Try reassigning const variable (will throw error in console)
+    try {
+      buildingName = "Green Villas"; // ❌ Error: Assignment to constant variable
+    } catch (err) {
+      console.error("Error when reassigning const:", err.message);
+    }
+
+    // Show output on page
+    document.getElementById("output").textContent = result;
+  </script>
+</body>
+</html>
